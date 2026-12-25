@@ -18,6 +18,11 @@ Before opening a PR, also run:
 bash scripts/validate.sh
 ```
 
+This runs available package scripts, which may write generated files. For a
+read-only structural check, use `bash scripts/validate.sh --inventory-only`;
+it checks required files and directories without executing package scripts or
+optional tools.
+
 ## Contribution style
 
 - Keep changes small and reviewable.

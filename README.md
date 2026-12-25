@@ -119,6 +119,18 @@ npm run smoke
 bash scripts/validate.sh
 ```
 
+For a read-only structural assessment that checks required files and directories
+without invoking package scripts or optional tools, run:
+
+```sh
+bash scripts/validate.sh --inventory-only
+```
+
+The default validator runs the project's `check`, `lint`, `test`, `build`, and
+`release:check` scripts when present. Those scripts can write generated outputs
+(for example, this project's build writes to `dist/`); use inventory-only when
+the checkout must remain untouched.
+
 ## Examples
 
 Checked-in patch fixtures live in [`examples/`](examples/):
