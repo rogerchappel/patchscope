@@ -4,6 +4,21 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
+mode="run"
+case "${1:-}" in
+  "") ;;
+  --inventory-only) mode="inventory" ;;
+  -h|--help)
+    printf 'Usage: %s [--inventory-only]\n' "${0##*/}"
+    printf '  --inventory-only  Check required files/directories without running package scripts or tools.\n'
+    exit 0
+    ;;
+  *)
+    printf 'Unknown option: %s\\nUsage: %s [--inventory-only]\n' "$1" "${0##*/}" >&2
+    exit 2
+    ;;
+esac
+
 failed=0
 ran_checks=0
 
@@ -134,6 +149,16 @@ printf '\nChecking patchscope required directories...\n'
 check_dir ".github"
 check_dir "docs"
 check_dir "scripts"
+
+if [ "$mode" = "inventory" ]; then
+  printf '\nInventory-only mode: package scripts and optional tools were not run.\n'
+  if [ "$failed" -ne 0 ]; then
+    printf '\nValidation failed.\n' >&2
+    exit 1
+  fi
+  printf '\nInventory passed.\n'
+  exit 0
+fi
 
 printf '\nRunning local project checks where present...\n'
 
